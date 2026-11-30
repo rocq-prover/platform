@@ -70,7 +70,7 @@ then
 
   # Standard library extensions
   PACKAGES="${PACKAGES} rocq-bignums.9.0.0+rocq9.2" # updated for Rocq 9.2
-  PACKAGES="${PACKAGES} coq-ext-lib.0.13.1"          # updated
+  PACKAGES="${PACKAGES} coq-ext-lib.0.13.2"          # updated
   PACKAGES="${PACKAGES} rocq-stdpp.1.13.0"          # local
 
   # General mathematics
@@ -95,8 +95,11 @@ then
 
   # Number theory
 
-  PACKAGES="${PACKAGES} rocq-coqprime.1.9.0"
-  PACKAGES="${PACKAGES} coq-coqprime-generator.1.1.2"
+  # rocq-coqprime 1.9.1 changes the statement of Zp.rel_prime_is_inv, which breaks
+  # coq-fiat-crypto 0.1.6 (src/Util/NumTheoryUtil.v). Fixed in fiat-crypto master
+  # by mit-plv/fiat-crypto#2473, not released yet.
+  PACKAGES="${PACKAGES} rocq-coqprime.1.9.0" # waiting for a fiat-crypto release including mit-plv/fiat-crypto#2473 before moving to 1.9.1
+  PACKAGES="${PACKAGES} rocq-coqprime-generator.1.1.3"
 
   # Numerical mathematics
   PACKAGES="${PACKAGES} coq-flocq.4.2.2"
@@ -174,7 +177,7 @@ then
   PACKAGES="${PACKAGES} coq-itauto.9.1.0"
 
   # General mathematics
-  PACKAGES="${PACKAGES} coq-mathcomp-analysis.1.16.0"
+  PACKAGES="${PACKAGES} coq-mathcomp-analysis.1.19.0"
 
   # coq-mathcomp-algebra-tactics is no longer needed: its tactics (ring, field,
   # lra, nra, psatz) are part of MathComp 2.6.0 (rocq-mathcomp-algebra), and the
