@@ -79,6 +79,7 @@ COQ_OPTION[coq-compcert-32]='-Q $COQLIB/../coq-variant/compcert32/compcert compc
 TEST_FILES[coq-compcert]='lib/Coqlib.v'
 TEST_FILES[coq-coqeal]='refinements/examples/irred.v'
 TEST_FILES[coq-coqprime-generator]=''
+TEST_FILES[rocq-coqprime-generator]=''
 TEST_FILES[coq-coqprime]='src/Coqprime/examples/russell1.v'
 PATCH_CMDS[coq-coqprime]='/^Require Import PocklingtonRefl.$/ {print "From Coqprime "$0; next}'
 TEST_FILES[rocq-coqprime]='src/Coqprime/examples/russell1.v'
