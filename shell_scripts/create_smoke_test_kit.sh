@@ -231,6 +231,7 @@ TEST_FILES[coq-simple-io~8.20~2025.01]='test/example/main.v test/extraction/main
 TEST_FILES[coq-simple-io~9.0~2025.08]='test/example/main.v test/extraction/main.v'
 TEST_FILES[coq-simple-io~9.1~2026.01]='test/example/main.v test/extraction/main.v'
 TEST_FILES[coq-simple-io~9.2~2026.08]='test/example/main.v test/extraction/main.v'
+TEST_FILES[rocq-simple-io~9.2~2026.08]='test/example/main.v test/extraction/main.v'
 TEST_FILES[coq-stdpp]='tests/sets.v'
 TEST_FILES[coq-unicoq]='test-suite/microtests.v'
 TEST_FILES[coq-unimath]='UniMath/Foundations/Tests.v'
