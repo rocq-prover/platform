@@ -44,8 +44,8 @@ PACKAGES="${PACKAGES} PIN.ocamlfind.1.9.8+relocatable"
 
 # Since dune does support Rocq, it is explicitly selected
 # 3.17.2 has issues on Windows: cairo doesn't find cairo.h
-PACKAGES="${PACKAGES} PIN.dune.3.21.0"
-PACKAGES="${PACKAGES} PIN.dune-configurator.3.21.0"
+PACKAGES="${PACKAGES} PIN.dune.3.23.1"
+PACKAGES="${PACKAGES} PIN.dune-configurator.3.23.1"
 
 # Rocq 9.2.
 # coq.9.2.0 is the compatibility meta-package added for Rocq 9.2.
@@ -131,11 +131,15 @@ then
 
   # Code extraction
 
-  # Local opam modification required: published coq-simple-io 1.11.0 has a
-  # Coq upper bound (< 9.2~) which excludes coq.9.2.0 (relaxed to < 9.3~), and
-  # its OCaml plugin needs a patch for the Rocq 9.2 API (PolyFlags.t, Ppconstr
-  # ~flags). See opam-coq-archive/released/packages/coq-simple-io.
-  PACKAGES="${PACKAGES} coq-simple-io.1.11.0"
+  # rocq-simple-io 1.12.0 supports Rocq 9.2 but requires dune >= 3.23 (hence
+  # the dune 3.23.1 pin above).
+  # coq-quickchick 2.2.0 still depends on "coq-simple-io", and there is no
+  # coq-simple-io 1.12.0 compatibility package, so coq-simple-io 1.11.0 (with
+  # the local patch for the Rocq 9.2 API in
+  # opam-coq-archive/released/packages/coq-simple-io) is still installed too.
+  # Both packages install into user-contrib/SimpleIO. Drop coq-simple-io 1.11.0
+  # and the local patch once upstream publishes coq-simple-io 1.12.0.
+  PACKAGES="${PACKAGES} rocq-simple-io.1.12.0"
 
   # Proof automation / generation / helpers
 
@@ -155,7 +159,7 @@ then
   PACKAGES="${PACKAGES} coq-mtac2.1.4+9.1" # linked with unicoq
 
   # QuickChick 2.2.0 only requires coq >= 8.15~ and depends on
-  # coq-simple-io >= 1.6.0 (patched locally above).
+  # coq-simple-io >= 1.6.0 (1.11.0, patched locally, see above).
   PACKAGES="${PACKAGES} coq-quickchick.2.2.0"
 
   PACKAGES="${PACKAGES} coq-hammer-tactics.1.3.3+9.2" # updated for Rocq 9.2
