@@ -181,7 +181,7 @@ then
   PACKAGES="${PACKAGES} coq-itauto.9.1.0"
 
   # General mathematics
-  PACKAGES="${PACKAGES} coq-mathcomp-analysis.1.19.0"
+  PACKAGES="${PACKAGES} coq-mathcomp-analysis.1.20.0"
 
   # coq-mathcomp-algebra-tactics is no longer needed: its tactics (ring, field,
   # lra, nra, psatz) are part of MathComp 2.6.0 (rocq-mathcomp-algebra), and the
