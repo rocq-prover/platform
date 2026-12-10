@@ -83,7 +83,10 @@ jobs:
 
       - name: Set PLATFORM
         if: ${{ github.event.inputs.platform != '' }}
-        run: echo "PLATFORM=${{ github.event.inputs.platform }}" >> $GITHUB_ENV
+        # The default shell on Windows runners is PowerShell, where $GITHUB_ENV
+        # is not defined: use bash so that PLATFORM reaches the next step.
+        shell: bash
+        run: echo "PLATFORM=${{ github.event.inputs.platform }}" >> "$GITHUB_ENV"
 
       - name: Run common platform script
         shell: cmd
