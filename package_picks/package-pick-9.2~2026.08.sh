@@ -221,8 +221,7 @@ then
     *) echo "Illegal value for COQ_PLATFORM_VST - aborting"; false ;;
   esac
 
-  # Local opam modification required: DpdGraph 1.0+9.1 requires
-  # coq >= 9.1 & < 9.2~ (relaxed to < 9.3~). The sources compile unchanged.
+  # DpdGraph 1.0+9.1 accepts Rocq 9.2 since rocq-prover/opam#3951.
   PACKAGES="${PACKAGES} coq-dpdgraph.1.0+9.1"
 fi
 
