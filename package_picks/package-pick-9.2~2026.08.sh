@@ -118,7 +118,7 @@ then
   PACKAGES="${PACKAGES} coq-corn.9.2.0" # Rocq 9.2 release (9.0.0 does not compile with Rocq 9.2)
 
   # Homotopy Type Theory (HoTT)
-  #PACKAGES="${PACKAGES} coq-hott.9.1" # not compatible with Rocq 9.2
+  PACKAGES="${PACKAGES} coq-hott.9.2" # Rocq 9.2 release, see rocq-prover/opam#3959
 
   # Univalent Mathematics (UniMath)
   if [ "${BITSIZE}" == "64" ]
