@@ -11,7 +11,7 @@
 ###################### CONTROL VARIABLES #####################
 
 # The two lines below are used by the package selection script
-COQ_PLATFORM_VERSION_TITLE="Rocq 9.2 (released March 2026) with the first package pick from August 2026"
+COQ_PLATFORM_VERSION_TITLE="Rocq 9.2.1 (released December 2026) with the first package pick from August 2026"
 COQ_PLATFORM_VERSION_SORTORDER="1"
 
 COQ_PLATFORM_PACKAGE_PICK_POSTFIX="~9.2~2026.08"
@@ -22,7 +22,7 @@ COQ_PLATFORM_COQ_TAG="9.2.1"
 
 COQ_PLATFORM_USE_DEV_REPOSITORY="N"
 
-COQ_PLATFORM_VERSION_DESCRIPTION="This version of Rocq Platform 2026.08 includes Rocq 9.2, released in March 2026. "
+COQ_PLATFORM_VERSION_DESCRIPTION="This version of Rocq Platform 2026.08 includes Rocq 9.2.1, released in December 2026. "
 COQ_PLATFORM_VERSION_DESCRIPTION+='This is the **latest release version** of the Rocq Platform and recommended for general application. '
 
 COQ_PLATFORM_OCAML_VERSION="4.14.2"
