@@ -18,7 +18,7 @@ COQ_PLATFORM_PACKAGE_PICK_POSTFIX="~9.2~2026.08"
 
 # The corresponding Rocq development branch and tag
 COQ_PLATFORM_COQ_BRANCH="v9.2"
-COQ_PLATFORM_COQ_TAG="9.2.0"
+COQ_PLATFORM_COQ_TAG="9.2.1"
 
 COQ_PLATFORM_USE_DEV_REPOSITORY="N"
 
@@ -47,17 +47,18 @@ PACKAGES="${PACKAGES} PIN.ocamlfind.1.9.8+relocatable"
 PACKAGES="${PACKAGES} PIN.dune.3.23.1"
 PACKAGES="${PACKAGES} PIN.dune-configurator.3.23.1"
 
-# Rocq 9.2.
-# coq.9.2.0 is the compatibility meta-package added for Rocq 9.2.
+# Rocq 9.2.1 (bug-fix release: soundness fixes, .vo magic number changed).
+# coq.9.2.x is the compatibility meta-package added for Rocq 9.2.
 # It allows packages still depending on "coq" to resolve against Rocq 9.2.
-PACKAGES="${PACKAGES} PIN.coq.9.2.0"
+# The Stdlib is released separately: rocq-stdlib 9.2.0 also works with 9.2.1.
+PACKAGES="${PACKAGES} PIN.coq.9.2.1"
 PACKAGES="${PACKAGES} PIN.rocq-stdlib.9.2.0"
 
 ########## IDE PACKAGES ##########
 
 if [[ "${COQ_PLATFORM_EXTENT}" =~ ^[iIfFxX] ]]
 then
-  PACKAGES="${PACKAGES} rocqide.9.2.0"
+  PACKAGES="${PACKAGES} rocqide.9.2.1"
   PACKAGES="${PACKAGES} vsrocq-language-server.2.4.3+1"
 fi
 
