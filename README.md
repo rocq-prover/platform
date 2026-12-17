@@ -41,7 +41,7 @@ The table below contains links to the README files for the supported versions
 of Rocq and libraries. Each README file contains a list of included packages with
 detailed information for each package.
 
-- [Rocq 9.2 (released March 2026) with the first package pick from August 2026](doc/README~9.2~2026.08.md)
+- [Rocq 9.2.1 (released December 2026) with the first package pick from August 2026](doc/README~9.2~2026.08.md)
 - [Rocq 9.1 (released February 2026) with the preview package pick from March 2026](doc/README~9.1~2026.01.md)
 - [Rocq 9.0.1 (released March 2025) with the preview package pick from July 2025](doc/README~9.0.1~2025.08.md)
 - [Coq 8.20.1 (released Jan 2025) with the first package pick from Jan 2025](doc/README~8.20~2025.01.md)
@@ -93,7 +93,9 @@ The Rocq Platform team does no double check this information.
 
 ## Changes in 2026.08.0
 
-- added new pick `9.2~2026.08` with Rocq 9.2.0 and MathComp 2.6.0
+- added new pick `9.2~2026.08` with Rocq 9.2.1 and MathComp 2.6.0
+  - Rocq 9.2.1 is a bug-fix release of Rocq 9.2; its `.vo` files are not compatible with those of Rocq 9.2.0
+  - HoTT (`coq-hott` 9.2) is included again; it was not part of the 9.1 pick
   - `coq-mathcomp-algebra-tactics` is no longer part of the pick: its tactics (`ring`, `field`, `lra`, `nra`, `psatz`) are now included in MathComp 2.6
   - some packages without a Rocq 9.2 compatible release are provided with patched opam files (relaxed version bounds and/or source patches), see `opam/opam-coq-archive/released`
 - the macOS DMG installer is provided for Apple silicon (ARM) only - on Intel Macs please install from sources
@@ -334,7 +336,7 @@ You can list the available switches with:
    RP.2026.08.0~8.20~2025.01     ocaml-option-flambda.1,ocaml-variants.4.14.2+options  Coq 8.20.1 (released Jan 2025) with the first package pick from Jan 2025
    RP.2026.08.0~9.0~2025.08      ocaml-option-flambda.1,ocaml-variants.4.14.2+options  Rocq 9.0.1 (released March 2025) with the preview package pick from July 2025
    RP.2026.08.0~9.1~2026.01      ocaml-option-flambda.1,ocaml-variants.4.14.2+options  Rocq 9.1 (released February 2026) with the preview package pick from March 2026
-→  RP.2026.08.0~9.2~2026.08      ocaml-option-flambda.1,ocaml-variants.4.14.2+options  Rocq 9.2 (released March 2026) with the first package pick from August 2026
+→  RP.2026.08.0~9.2~2026.08      ocaml-option-flambda.1,ocaml-variants.4.14.2+options  Rocq 9.2.1 (released December 2026) with the first package pick from August 2026
    RP.2026.08.0~dev              ocaml-option-flambda.1,ocaml-variants.4.14.2+options  Coq dev (latest master of all packages)
 ```
 
@@ -405,7 +407,7 @@ Please clarify the license at [CompCert License](https://github.com/AbsInt/CompC
   RP.2026.08.0~8.19~2024.10     ocaml-option-flambda.1,ocaml-variants.4.14.2+options  Coq 8.19.2 (released Jun 2024) with the first package pick from Oct 2024
   RP.2026.08.0~9.0~2025.08      ocaml-option-flambda.1,ocaml-variants.4.14.2+options  Rocq 9.0.1 (released March 2025) with the preview package pick from July 2025
   RP.2026.08.0~9.1~2026.01      ocaml-option-flambda.1,ocaml-variants.4.14.2+options  Rocq 9.1 (released February 2026) with the preview package pick from March 2026
-  RP.2026.08.0~9.2~2026.08      ocaml-option-flambda.1,ocaml-variants.4.14.2+options  Rocq 9.2 (released March 2026) with the first package pick from August 2026
+  RP.2026.08.0~9.2~2026.08      ocaml-option-flambda.1,ocaml-variants.4.14.2+options  Rocq 9.2.1 (released December 2026) with the first package pick from August 2026
   RP.2026.08.0~dev              ocaml-option-flambda.1,ocaml-variants.4.14.1+options  Coq dev (latest master of all packages)
   ```
 - Choose the switch you want to change with this command (example):
