@@ -405,6 +405,7 @@ Please clarify the license at [CompCert License](https://github.com/AbsInt/CompC
   RP.2026.08.0~8.18~2023.11     ocaml-option-flambda.1,ocaml-variants.4.14.1+options  Coq 8.18.0 (released Sep 2023) with the first package pick from Nov 2023
   RP.2026.08.0~8.18~mc2         ocaml-option-flambda.1,ocaml-variants.4.14.1+options  Coq 8.18.0 (released Sep 2023) with a package pick based on mathcomp 2.1
   RP.2026.08.0~8.19~2024.10     ocaml-option-flambda.1,ocaml-variants.4.14.2+options  Coq 8.19.2 (released Jun 2024) with the first package pick from Oct 2024
+  RP.2026.08.0~8.20~2025.01     ocaml-option-flambda.1,ocaml-variants.4.14.2+options  Coq 8.20.1 (released Jan 2025) with the first package pick from Jan 2025
   RP.2026.08.0~9.0~2025.08      ocaml-option-flambda.1,ocaml-variants.4.14.2+options  Rocq 9.0.1 (released March 2025) with the preview package pick from July 2025
   RP.2026.08.0~9.1~2026.01      ocaml-option-flambda.1,ocaml-variants.4.14.2+options  Rocq 9.1 (released February 2026) with the preview package pick from March 2026
   RP.2026.08.0~9.2~2026.08      ocaml-option-flambda.1,ocaml-variants.4.14.2+options  Rocq 9.2.1 (released December 2026) with the first package pick from August 2026
