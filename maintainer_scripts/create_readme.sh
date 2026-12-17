@@ -47,7 +47,7 @@ do
     -table=*|-t=*)         RESULT_FILE_CSV="${arg#*=}";;
     -installed|-i)         ONLY_INSTALLED='Y';;
     -depgraph|-d)          DEPENDCY_GRAPH='Y';;
-    -depgraphonly)         DEPENDCY_GRAPH_ONLY='Y';;
+    -depgraphonly)         DEPENDCY_GRAPH='Y'; DEPENDCY_GRAPH_ONLY='Y';;
     *) echo "create_readme.sh: Illegal option ${arg}"; exit 1 ;;
   esac
 done
@@ -737,7 +737,8 @@ fi
 
 ##### Create Dependency.pdf #####
 
-DEP_INCLUSION_RE="^coq"
+# Rocq packages are named coq-* or (since Rocq 9.0) rocq-*
+DEP_INCLUSION_RE="^(coq|rocq)"
 
 PACKAGES_DONE=""
 
@@ -761,7 +762,8 @@ function write_packages (
         if [[ "$dependency" =~ ${DEP_INCLUSION_RE} ]]
         then
           case $dependency in
-              coq) attr="[color=gray]";;
+              # Almost all packages depend on these, so draw the edges in gray
+              coq|coq-core|coq-stdlib|rocq-core|rocq-runtime|rocq-stdlib) attr="[color=gray]";;
               *)   attr="";;
           esac
           echo "\"$package_name\" -> \"$dependency\" $attr;" >> dependencies.gv
@@ -774,7 +776,7 @@ function write_packages (
 if [ "$DEPENDCY_GRAPH" == "Y" ]
 then
   echo "digraph G {" > dependencies.gv
-  echo "label = \"Dependecy graph for Coq Platform ${COQ_PLATFORM_RELEASE}${COQ_PLATFORM_PACKAGE_PICK_POSTFIX}\\n\\n\"" >> dependencies.gv
+  echo "label = \"Dependency graph for Rocq Platform ${COQ_PLATFORM_RELEASE}${COQ_PLATFORM_PACKAGE_PICK_POSTFIX}\\n\\n\"" >> dependencies.gv
   echo "labelloc = \"t\"" >> dependencies.gv
   echo "fontname = \"Helvetica,Arial,sans-serif\"" >> dependencies.gv
   echo "fontsize = 32" >> dependencies.gv
