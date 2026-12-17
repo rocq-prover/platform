@@ -1,0 +1,37 @@
+opam-version: "2.0"
+maintainer: [ "Jason Gross <jgross@mit.edu>" "Ali Caglayan <alizter@gmail.com>" ]
+homepage: "http://homotopytypetheory.org/"
+bug-reports: "https://github.com/HoTT/HoTT/issues"
+license: "BSD-2-Clause"
+# Rocq Platform: the patch is upstream PR HoTT/Coq-HoTT#2485 (unreleased).
+# The alectryon rule generator built paths with "\" on Windows, which dune
+# rejects as targets, so "dune build -p coq-hott @install" failed on Windows.
+patches: [
+  "0001-Fix-alectryon-rules-paths-on-Windows.patch"
+]
+build: [ "dune" "build" "-p" name "-j" jobs "@install" ]
+install: [ "dune" "install" "-p" name ]
+depends: [
+  "ocaml" {>= "4.14"}
+  "dune" {>= "3.21"}
+  "rocq-core" {>= "9.2" & < "9.4~"}
+]
+authors: ["The HoTT Library Development Team"]
+dev-repo: "git+https://github.com/HoTT/HoTT.git"
+synopsis: "The Homotopy Type Theory library"
+description: """
+To use the HoTT library, the following flags must be passed to rocq:
+  -noinit -indices-matter
+To use the HoTT library in a project, add the following to _CoqProject:
+  -arg -noinit
+  -arg -indices-matter
+"""
+tags: [ "logpath:HoTT" ]
+url {
+  src: "https://github.com/HoTT/Coq-HoTT/archive/refs/tags/V9.2.tar.gz"
+  checksum: "sha512=6a732999b54d5b4f840c80c77b078e5b1087d4742a1b8bd8c623fd6ac4836f4f468c34b1e0f0a04d078a4f506c17e73d4c172751598a14921c0da900b0166b2b"
+}
+extra-files: [
+  "0001-Fix-alectryon-rules-paths-on-Windows.patch"
+  "sha512=677eea7376607d40778bd6901553c69d6a43b33c33a4490801d7120671ce53b0eae74f8e3ce32ec602008a6981e30051259409c718a0e9ecc97ffb618113c6bf"
+]
