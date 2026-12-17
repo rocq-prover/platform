@@ -107,19 +107,19 @@ GIT tag-versions: 8.6.0  8.7.0  8.8+beta1  8.8.0  8.9.0  8.10+beta1  8.10.0  8.1
 - Update the platform release number in coq-platform-main/package_picks/coq_platform_release.sh
   **ATTENTION**: the release always has a minor extension (like 2022.04.0)
 - remove folders macos_installer, windows_installer, smoke_test_kit
-- search for the old switch name `CP.2025.08.0~9.0~2025.08` and replace it with the new switch name (one by one, e.g. using VSCode file search individual replace
+- search for the old switch name `RP.2026.08.0~9.2~2026.08` and replace it with the new switch name (one by one, e.g. using VSCode file search individual replace
   - **do not replacing entries in the two opam switch list in ReadMe.md**
   - alternatively replace everywhere and fix the switch lists later (must be touched anyway to insert the new switch)
-- search for the old switch prefix `CP.2025.08.0` and replace with the new switch prefix
+- search for the old switch prefix `RP.2026.08.0` and replace with the new switch prefix
   - **ATTENTION**: the release always has a minor extension (like 2022.04.0) - the pick never has a minor extension!
-  - **ATTENTION**: search for the new switch prefix and then search for just "CP.20" and compare the hit count to make sure nothing was left over
-  The **difference should be one** cause of the hit to CP.20 2 lines above.
-- search for last release name "2025.01.0" and change in an appropriate way
+  - **ATTENTION**: search for the new switch prefix and then search for just "RP.20" and compare the hit count to make sure nothing was left over
+  The **difference should be one** cause of the hit to RP.20 2 lines above.
+- search for last release name "2026.08.0" and change in an appropriate way
   - doing so, exclude the release notes entry
   - do change the release Readme files - we usually don't want to recreate all of them!
-- search for the old pick code `9.0~2025.08` and replace it with the new one
+- search for the old pick code `9.2~2026.08` and replace it with the new one
 - double check
-  - search for `https://github.com/coq/platform/archive/refs/tags`
+  - search for `https://github.com/rocq-prover/platform/archive/refs/tags`
   - search for `git clone --branch`
   - search for `-packages=`
 
@@ -140,19 +140,19 @@ GIT tag-versions: 8.6.0  8.7.0  8.8+beta1  8.8.0  8.9.0  8.10+beta1  8.10.0  8.1
 
 **We are currently preparing a release, which has the effect that some links already refer to the new tag, even though this does not exist as yet.**
 
-**In case you experience dead links, please replace `2025.01.0` with `2023.11.0`.**
+**In case you experience dead links, please replace `2026.08.0` with `2026.07.0`.**
 ```
 
 ### Create documentation for new release
 
 - make a complete (extended, include large and all optional packages) build by running
-  `./coq_platform_make.sh -packages="9.0~2025.08" -extent=x -parallel=p -jobs=8 -compcert=y -large=i`
+  `./coq_platform_make.sh -packages="9.2~2026.08" -extent=x -parallel=p -jobs=8 -compcert=y -large=i`
 - create the ReadMe .md file, the package list .csv file and depedency graph .pdf file with
   **ATTENTION** this script is not compatible with zsh (porting is in progress but complicated - maybe better move to python)!
   `brew install bash`
   `ln -s /opt/homebrew/bin/bash /usr/local/bin`
   `hash -r`
-  `maintainer_scripts/create_readme.sh -pick=9.0~2025.08 -depgraph`
+  `maintainer_scripts/create_readme.sh -pick=9.2~2026.08 -depgraph`
 
 ### Optional: recreate documentation for all picks
 
@@ -173,7 +173,7 @@ GIT tag-versions: 8.6.0  8.7.0  8.8+beta1  8.8.0  8.9.0  8.10+beta1  8.10.0  8.1
 ### Mac
 
 - make a complete (extended, include large and all optional packages) build by running
-  `./coq_platform_make.sh -packages="9.0~2025.08" -extent=x -parallel=p -jobs=8 -compcert=y -large=i`
+  `./coq_platform_make.sh -packages="9.2~2026.08" -extent=x -parallel=p -jobs=8 -compcert=y -large=i`
 - select the created switch (if you did not answer 'y' at the corresponding question above) and run `eval $(opem env)`
 - check the minimum OS version with `otool -l $(which coqc) | grep -A 1 minos` (should be `minos 11.0` on ARM and `minos 10.13` on Intel)
 - create the smoke test kit by running `shell_scripts/create_smoke_test_kit.sh`
@@ -188,11 +188,11 @@ GIT tag-versions: 8.6.0  8.7.0  8.8+beta1  8.8.0  8.9.0  8.10+beta1  8.10.0  8.1
 - locally test the installer
   - it should be possible to install the DMG to Aplications in the normal way
   - usually no executable does run then, even from the console
-  - run these commands to run at least coqc and vscoqtop:
+  - run these commands to run at least coqc and vsrocqtop:
     ```
-    cd /Applications/Coq-Platform~9.0~2025.08.app/Contents/Resources/bin
+    cd /Applications/Rocq-Platform~9.2~2026.08.app/Contents/Resources/bin
     codesign --sign - --force --preserve-metadata=entitlements,requirements,flags,runtime coqc
-    codesign --sign - --force --preserve-metadata=entitlements,requirements,flags,runtime vscoqtop
+    codesign --sign - --force --preserve-metadata=entitlements,requirements,flags,runtime vsrocqtop
     codesign --sign - --force --preserve-metadata=entitlements,requirements,flags,runtime ../lib/dylib/libgmp.10.dylib
     ```
     use `otool -L <binary>` to list additional shared libraries used by an executable - for coqc & Co it is just libgmp
@@ -215,7 +215,7 @@ GIT tag-versions: 8.6.0  8.7.0  8.8+beta1  8.8.0  8.9.0  8.10+beta1  8.10.0  8.1
 ### Build Windows installer
 
 - make a complete (extended, include large and all optional packages) build by running
-  `./coq_platform_make.sh -packages="8.19~2024.10" -extent=x -parallel=p -jobs=8 -compcert=y -large=i`
+  `./coq_platform_make.sh -packages="9.2~2026.08" -extent=x -parallel=p -jobs=8 -compcert=y -large=i`
 - select the created switch (if you did not answer 'y' at the corresponding question above) and run `eval $(opem env)`
 - create the smoke test kit by running `shell_scripts/create_smoke_test_kit.sh`
 - run the smoke test kit by running `smoke-test-kit/run-smoke-test.sh`
@@ -240,7 +240,7 @@ Note: coqc can also be used from an unsigned installer!
 
 ### Tag
 
-- git tag 2025.01.0 -a -m "Release 2025.01.0 with latest pick 9.0~2025.08"
+- git tag 2026.08.0 -a -m "Release 2026.08.0 with latest pick 9.2~2026.08"
 - git push --tags
 
 ### Remove the "ATTENTION RELEASE IN PROGRESS" note from ReadMe.md
