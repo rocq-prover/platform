@@ -1,4 +1,4 @@
-# Coq Platform 2026.07.0 providing Rocq 9.1 (released January 2026) with the preview package pick from Mars 2026
+# Coq Platform 2026.07.0 providing Rocq 9.1 (released January 2026) with the preview package pick from March 2026
 
 The [Coq proof assistant](https://coq.inria.fr) provides a formal language
 to write mathematical definitions, executable algorithms, and theorems, together
