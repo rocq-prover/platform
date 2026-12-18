@@ -88,6 +88,30 @@ jobs:
         shell: bash
         run: echo "PLATFORM=${{ github.event.inputs.platform }}" >> "$GITHUB_ENV"
 
+      # A full build with -large=i nearly fills the C: drive of the runner
+      # (it failed with "No space left on device" in rocq-iris-heap-lang).
+      # Remove preinstalled tools that the build does not use.
+      - name: "Free disk space on C:"
+        shell: pwsh
+        run: |
+          Get-PSDrive C | Format-Table Used, Free
+          $dirs = @(
+            'C:\Android',
+            'C:\Program Files\dotnet',
+            'C:\hostedtoolcache\windows\CodeQL',
+            'C:\hostedtoolcache\windows\go',
+            'C:\hostedtoolcache\windows\PyPy'
+          )
+          foreach ($d in $dirs) {
+            if (Test-Path $d) {
+              Write-Host "Removing $d"
+              cmd /c rmdir /s /q "$d"
+            }
+          }
+          Get-PSDrive C | Format-Table Used, Free
+          # Some files may be locked: never fail the job because of this step
+          exit 0
+
       - name: Run common platform script
         shell: cmd
         run: |
